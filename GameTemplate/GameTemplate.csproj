@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RequiresAssemblyFilesAttribute>true</RequiresAssemblyFilesAttribute>
+        <SerializerName Condition="'$(SerializerName)' == ''">Solas.Serialization.Json.EngineJsonSerializer, Core</SerializerName>
+    </PropertyGroup>
+
+    <Target Name="GenerateSerializerConfig" BeforeTargets="BeforeCompile;CoreCompile">
+        <PropertyGroup>
+            <ConfigCode>
+                <![CDATA[
+                public record struct RuntimeConfig
+                {
+                    public static readonly string SerializerName = "$(SerializerName)"%3B
+                }
+                ]]>
+            </ConfigCode>
+        </PropertyGroup>
+
+        <WriteLinesToFile File="$(IntermediateOutputPath)BuildConfig.g.cs"
+                          Lines="$(ConfigCode)"
+                          Overwrite="true"
+                          WriteOnlyWhenDifferent="true" />
+
+        <ItemGroup>
+            <Compile Include="$(IntermediateOutputPath)BuildConfig.g.cs" />
+        </ItemGroup>
+    </Target>
+
+    <ItemGroup>
+        <PackageReference Include="Solas" Version="*" />
+    </ItemGroup>
+
+</Project>
