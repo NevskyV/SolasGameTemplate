@@ -18,7 +18,7 @@ public static class Program
             vfs.GetMountPath("assets"),
             vfs.GetMountPath("engine"),
             vfs.GetPath("engine://Settings"));
-        Console.WriteLine(vfs.GetPath("engine://Settings"));
+        
         Engine.LoadEngineSettings(vfs.GetPath("engine://Settings"));
         Engine.CreateUpdateSystems();
         Engine.CreateWorld();
