@@ -5,7 +5,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <RequiresAssemblyFilesAttribute>true</RequiresAssemblyFilesAttribute>
+        <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
         <SerializerName Condition="'$(SerializerName)' == ''">Solas.Serialization.Json.EngineJsonSerializer, Core</SerializerName>
     </PropertyGroup>
 
