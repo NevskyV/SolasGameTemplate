@@ -22,7 +22,6 @@ public static class Program
         Engine.LoadEngineSettings(vfs.GetPath("engine://Settings"));
         Engine.CreateUpdateSystems();
         Engine.CreateWorld();
-        GeneratedUpdateRegistration.RegisterAll();
         
         Engine.State = GameState.Start;
     }
